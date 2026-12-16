@@ -5,16 +5,42 @@ ChatBDU sử dụng kiến trúc web gồm giao diện React, API FastAPI và l�
 ## 1. Thành phần
 
 ```text
-Trình duyệt (React / Vite)
-          | HTTP REST + SSE
-          v
-FastAPI (xác thực, hội thoại, quản trị)
-    |                        |
-    v                        v
-SQLite + dữ liệu runtime     Hybrid Retrieval v1.0
-                             | BM25 + FAISS + BGE Reranker
-                             v
-                             Ollama (Qwen / Gemma)
++-------------------------------------------------------------------+
+|                     Trình duyệt Web (Desktop / Mobile)             |
+|    React 18 + Vite + Tailwind CSS (Thương hiệu hiển thị: ChatBDU)  |
+|  - ChatWorkspace, Markdown/KaTeX, CitationAndTraceDrawer          |
+|  - AccountAuthModal, UserSettingsModal (Hồ sơ / Giao diện / Bảo mật)|
+|  - AdminShellLayout (9 tab quản trị)                              |
++-------------------------------+-----------------------------------+
+                                | HTTP REST + SSE (/api/v1/*, /health/*)
+                                v
++-------------------------------------------------------------------+
+|                 Backend FastAPI (uvicorn --workers 1)              |
+|  - Routers: auth, chat (REST + SSE + cancel), feedback, system,   |
+|             admin_config, admin_knowledge, admin_analytics, users |
+|  - Core: session_authz (PBKDF2/Bearer/Guest Cookie),              |
+|          config_manager (RuntimeConfigSnapshot bất biến theo lượt)|
+|  - Services: GpuJobScheduler (Semaphore capacity=1 mặc định),     |
+|              CorpusSnapshotService (overlay bất biến theo gen),   |
+|              DocumentIngestionService, RagEngineAdapter           |
++-----------+-------------------------------+-----------------------+
+            |                               |
+            v                               v
++---------------------------+   +-----------------------------------+
+| SQLite WAL (19 bảng)      |   | Hybrid Retrieval v1.0 (rag_engine)|
+| chatbot_bdu_v2.sqlite3    |   | - data_paths (v1 ưu tiên, cấm trộn)|
+| - users, user_sessions    |   | - dialogue_planner                |
+| - chat_sessions, turns    |   | - HybridRetriever + SourceContext |
+| - documents, chunks       |   | - quality_guard (code nhẹ, 0 LLM) |
+| - system_configs, prompts |   | - rag_pipeline (VectorStore FAISS)|
++---------------------------+   +-----------------+-----------------+
+                                                  | HTTP /api/chat & /api/tags
+                                                  v
+                                +-----------------------------------+
+                                |       Ollama Local Service        |
+                                |  1. qwen3.8:27b (Mặc định)        |
+                                |  2. gemma4:26b-a4b-it-qat (Phụ)   |
+                                +-----------------------------------+
 ```
 
 | Thư mục / module | Trách nhiệm |
