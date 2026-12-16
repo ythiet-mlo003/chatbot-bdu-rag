@@ -74,7 +74,7 @@ ollama pull qwen3.8:27b
 ollama pull gemma4:26b-a4b-it-qat
 ```
 
-Qwen là model mặc định. Gemma là model thay thế có thể chọn trong trang quản trị. Không cần nạp hai model đồng thời vào GPU L4.
+Qwen là model mặc định. Gemma là model thay thế có thể chọn trong trang quản trị (Chỉ cần pull qwen3.8 thôi cũng được không cần phải pull cả Gemma) . Không cần nạp hai model đồng thời vào GPU L4.
 
 Tạo tệp cấu hình riêng (không ghi đè `.env` hiện có):
 
