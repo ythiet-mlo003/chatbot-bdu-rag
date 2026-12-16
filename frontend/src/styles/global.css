@@ -1,0 +1,228 @@
+/**
+ * Tệp: frontend/src/styles/global.css
+ * Phân hệ: Giao diện toàn cục
+ * Mục đích:
+ *   Định nghĩa biến màu chủ đạo #389ae0 (gradient), thanh cuộn tinh gọn (.custom-scrollbar),
+ *   hiệu ứng chuyển cảnh và toàn bộ keyframes cho 6 cảnh nền minh họa động.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Chủ đề mặc định BDU lấy #389ae0 (56 154 224) làm mã màu chính kèm gradient */
+:root {
+  --bdu-50: 240 249 255;
+  --bdu-100: 224 242 254;
+  --bdu-200: 186 230 253;
+  --bdu-300: 125 211 252;
+  --bdu-400: 86 177 238;
+  --bdu-500: 56 154 224;
+  --bdu-600: 42 135 204;
+  --bdu-700: 56 154 224;
+  --bdu-800: 27 116 184;
+  --bdu-900: 19 88 143;
+  --bdu-950: 12 58 96;
+  --bdu-grad-from: #389ae0;
+  --bdu-grad-to: #1b74b8;
+}
+
+.bdu-gradient {
+  background-image: linear-gradient(135deg, var(--bdu-grad-from), var(--bdu-grad-to));
+}
+
+.bdu-gradient-hover:hover {
+  filter: brightness(0.95);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Thanh cuộn tinh gọn, bo tròn mềm mại dùng chung cho khung chat & cửa sổ Cài đặt */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 6px 0;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+.custom-scrollbar:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.65);
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.45);
+}
+.dark .custom-scrollbar:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.65);
+}
+
+/* Hiệu ứng chuyển động UI mượt mà */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scalePop {
+  0% { opacity: 0; transform: scale(0.84) translateY(8px); }
+  70% { opacity: 1; transform: scale(1.03) translateY(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideUpSheet {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes blinkCaret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Keyframes cảnh nền minh họa động: Hoa anh đào, Mùa thu, Tuyết, Đom đóm, Mưa kính, Cực quang */
+@keyframes petalFall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.95; }
+  88% { opacity: 0.85; }
+  100% { transform: translate3d(70px, 110vh, 0) rotate(360deg); opacity: 0; }
+}
+@keyframes autumnLeafFall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.95; }
+  50% { transform: translate3d(-45px, 50vh, 0) rotate(170deg); }
+  88% { opacity: 0.85; }
+  100% { transform: translate3d(55px, 110vh, 0) rotate(340deg); opacity: 0; }
+}
+@keyframes snowFall {
+  0% { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.95; }
+  88% { opacity: 0.85; }
+  100% { transform: translate3d(-32px, 110vh, 0) rotate(180deg); opacity: 0; }
+}
+@keyframes fireflyFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0.25; }
+  35% { transform: translate3d(28px, -32px, 0) scale(1.25); opacity: 1; }
+  70% { transform: translate3d(-22px, -55px, 0) scale(0.95); opacity: 0.7; }
+}
+@keyframes rainDrop {
+  0% { transform: translate3d(0, -12vh, 0) rotate(12deg); opacity: 0; }
+  15% { opacity: 0.75; }
+  85% { opacity: 0.65; }
+  100% { transform: translate3d(-45px, 112vh, 0) rotate(12deg); opacity: 0; }
+}
+@keyframes glassDropSlide {
+  0% { transform: translate3d(0, -10vh, 0) scaleY(0.9); opacity: 0; }
+  12% { opacity: 0.9; }
+  45% { transform: translate3d(3px, 34vh, 0) scaleY(1.15); }
+  65% { transform: translate3d(-2px, 52vh, 0) scaleY(1.05); }
+  90% { opacity: 0.75; }
+  100% { transform: translate3d(4px, 108vh, 0) scaleY(1.25); opacity: 0; }
+}
+@keyframes branchSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2.6deg); }
+}
+@keyframes twinkleStar {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+@keyframes auroraWave {
+  0%, 100% { transform: translateX(-6%) skewX(-12deg) scaleY(1); opacity: 0.55; }
+  50% { transform: translateX(8%) skewX(10deg) scaleY(1.18); opacity: 0.9; }
+}
+@keyframes bokehPulse {
+  0%, 100% { transform: scale(1); opacity: 0.35; }
+  50% { transform: scale(1.18); opacity: 0.65; }
+}
+
+.animate-fade-in { animation: fadeIn 0.28s ease-out both; }
+.animate-fade-in-up { animation: fadeInUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-scale-pop { animation: scalePop 0.48s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-slide-in-right { animation: slideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-slide-up-sheet { animation: slideUpSheet 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-petal { animation-name: petalFall; animation-timing-function: linear; animation-iteration-count: infinite; }
+.animate-autumn { animation-name: autumnLeafFall; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.animate-snow { animation-name: snowFall; animation-timing-function: linear; animation-iteration-count: infinite; }
+.animate-firefly { animation-name: fireflyFloat; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.animate-rain { animation-name: rainDrop; animation-timing-function: linear; animation-iteration-count: infinite; }
+.animate-glass-drop { animation-name: glassDropSlide; animation-timing-function: cubic-bezier(0.35, 0, 0.55, 1); animation-iteration-count: infinite; }
+.animate-branch-sway { animation: branchSway 6.5s ease-in-out infinite; transform-origin: top right; }
+.animate-branch-sway-left { animation: branchSway 7.2s ease-in-out infinite; transform-origin: top left; }
+.animate-twinkle { animation-name: twinkleStar; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.animate-aurora-wave { animation: auroraWave 11s ease-in-out infinite; }
+.animate-bokeh { animation: bokehPulse 7s ease-in-out infinite; }
+
+.typing-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background-color: var(--bdu-grad-from);
+  animation: blinkCaret 0.75s infinite;
+}
+
+/* Định dạng Markdown cho bảng học phí, danh sách và đường dẫn */
+.bdu-markdown p { margin-bottom: 0.65rem; line-height: 1.68; }
+.bdu-markdown p:last-child { margin-bottom: 0; }
+.bdu-markdown ul, .bdu-markdown ol { margin: 0.5rem 0 0.75rem 1.25rem; line-height: 1.62; }
+.bdu-markdown ul { list-style-type: disc; }
+.bdu-markdown ol { list-style-type: decimal; }
+.bdu-markdown li { margin-bottom: 0.25rem; }
+.bdu-markdown strong { font-weight: 600; }
+.bdu-markdown a { color: rgb(var(--bdu-700)); text-decoration: underline; word-break: break-word; }
+.dark .bdu-markdown a { color: rgb(var(--bdu-300)); }
+.bdu-markdown code { background-color: rgba(15, 23, 42, 0.08); padding: 0.1rem 0.35rem; border-radius: 0.25rem; font-size: 0.875em; }
+.dark .bdu-markdown code { background-color: rgba(248, 250, 252, 0.12); }
+.bdu-markdown .table-wrap { width: 100%; overflow-x: auto; margin: 0.75rem 0; border-radius: 0.5rem; border: 1px solid #e2e8f0; }
+.dark .bdu-markdown .table-wrap { border-color: #334155; }
+.bdu-markdown table { width: 100%; border-collapse: collapse; font-size: 0.875rem; min-width: 420px; }
+.bdu-markdown th, .bdu-markdown td { padding: 0.55rem 0.75rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+.dark .bdu-markdown th, .dark .bdu-markdown td { border-bottom-color: #334155; }
+.bdu-markdown th { background-color: #f1f5f9; font-weight: 600; }
+.dark .bdu-markdown th { background-color: #1e293b; }
+.bdu-markdown .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; margin: 0.55rem 0; }
+.bdu-markdown .katex { font-size: 1.04em; }
+
+/* Hiệu ứng dòng chảy tín hiệu SVG cho tab Mô phỏng luồng RAG */
+@keyframes ragFlowDash {
+  to { stroke-dashoffset: -28; }
+}
+.rag-flow-line-active {
+  stroke-dasharray: 8 6;
+  animation: ragFlowDash 0.85s linear infinite;
+}

@@ -1,0 +1,45 @@
+# Cau hinh rieng va bi mat
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Du lieu nen, vector va du lieu van hanh
+/data/
+/backend/data/
+/backend/logs/
+/chunks-v7.5.0-filtered/
+/embedding-colab-v7.5.0/
+vector-result/
+*.jsonl
+*.npz
+*.faiss
+*.sqlite*
+*.db
+*.db-*
+*.log
+.run/
+runtime/
+
+# Moi truong ao, cache, build va tep tam
+.venv/
+.venv-bdu/
+venv/
+node_modules/
+/frontend/dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+*.zip
+*.rar
+*.tar.gz
+/docs/test-evidence/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
