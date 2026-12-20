@@ -117,8 +117,8 @@ export default function AdminShellLayout({
           </div>
         </div>
 
-        {/* Thanh điều hướng 8 Tab cuộn ngang mượt trên cả Desktop & Mobile */}
-        <nav className="mx-auto max-w-7xl px-4 sm:px-6 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5 pt-1">
+        {/* Thanh điều hướng 9 Tab một hàng, giãn đều hết bề ngang */}
+        <nav className="mx-auto w-full px-3 flex flex-nowrap items-center justify-between gap-1 pb-2.5 pt-1">
           {ADMIN_TABS.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -127,13 +127,13 @@ export default function AdminShellLayout({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-1.5 py-2 text-[11px] min-[1500px]:px-2.5 min-[1500px]:text-xs font-semibold whitespace-nowrap transition ${
                   active
                     ? 'bdu-gradient text-white shadow-sm'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'
                 }`}
               >
-                <Icon className="h-3.5 w-3.5" />
+                <Icon className="hidden h-3.5 w-3.5 min-[1400px]:block" />
                 {tab.label}
               </button>
             );
